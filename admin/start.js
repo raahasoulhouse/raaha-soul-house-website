@@ -23,7 +23,8 @@
     }).then(function () {
       var tab = A.tabFromHash();
       if (!tab) { try { tab = sessionStorage.getItem('raaha-admin-tab'); } catch (e) {} }
-      if (!tab || !A.tabExists(tab)) tab = 'overview';
+      // phones and the installed app open on Home; desktop keeps the Booking dashboard
+      if (!tab || !A.tabExists(tab)) tab = A.isPhoneApp && A.isPhoneApp() ? 'home' : 'overview';
       A.showTab(tab);
     });
   }

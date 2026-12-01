@@ -2,10 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <title>RAAHA Admin</title>
     <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="manifest" href="/admin/manifest.webmanifest">
+    <meta name="theme-color" content="#762F2B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="RAAHA">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="/admin/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
@@ -54,6 +61,7 @@
         <aside class="side" id="side">
             <nav class="side-nav" aria-label="Admin sections">
                 <p class="side-group">Operations</p>
+                <button type="button" data-tab="home">Home</button>
                 <button type="button" data-tab="overview" class="is-active">Dashboard</button>
                 <button type="button" data-tab="bookings">Bookings</button>
                 <button type="button" data-tab="calendar">Calendar</button>
@@ -199,6 +207,25 @@
                     </form>
                 </aside>
             </div>
+        </main>
+
+        <!-- ============ OWNER HOME (first screen on phones and in the installed app) ============ -->
+        <main class="tab-panel" id="tab-home" hidden>
+            <p class="install-hint" id="install-hint" hidden>Use RAAHA like an app: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. <button type="button" class="link" id="install-hint-close">Hide</button></p>
+            <div class="home-head">
+                <p class="home-date" id="h-date"></p>
+                <span class="bar-spacer"></span>
+                <label class="check"><input type="checkbox" id="h-tests"> Include tests</label>
+                <button type="button" id="h-refresh">Refresh</button>
+            </div>
+            <div class="home-quick" role="group" aria-label="Quick actions">
+                <button type="button" id="qa-quote">Prepare a quote</button>
+                <button type="button" id="qa-leads">All leads</button>
+                <button type="button" id="qa-calendar">Calendar</button>
+                <button type="button" id="qa-block">Block dates</button>
+            </div>
+            <p class="ops-wait" hidden>Quotes, payment due dates and blocked days appear once the booking database update is in place.</p>
+            <div class="home-body" id="home-body"></div>
         </main>
 
         <!-- ============ BOOKING DASHBOARD ============ -->
@@ -466,6 +493,33 @@
         </form>
     </dialog>
 
+    <!-- Owner App: bottom navigation (phones and the installed app only) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Owner app">
+        <button type="button" data-nav="home" data-go="home"><span class="bn-i" aria-hidden="true">⌂</span>Home</button>
+        <button type="button" data-nav="leads" data-go="bookings"><span class="bn-i" aria-hidden="true">✉</span>Leads</button>
+        <button type="button" data-nav="events" data-go="calendar"><span class="bn-i" aria-hidden="true">▦</span>Events</button>
+        <button type="button" data-nav="reports" data-go="reports"><span class="bn-i" aria-hidden="true">▤</span>Reports</button>
+        <button type="button" data-nav="more" id="nav-more" aria-haspopup="dialog"><span class="bn-i" aria-hidden="true">⋯</span>More</button>
+    </nav>
+    <dialog class="more-sheet" id="more-sheet" aria-labelledby="more-title">
+        <h2 id="more-title">More</h2>
+        <p class="more-group">Bookings</p>
+        <button type="button" data-go="quotes">Quotes</button>
+        <button type="button" data-go="overview">Booking dashboard</button>
+        <p class="more-group">Website</p>
+        <button type="button" data-go="content">Pages</button>
+        <button type="button" data-go="menu">Menu</button>
+        <button type="button" data-go="cart">Coffee Cart selection</button>
+        <button type="button" data-go="events">Website events</button>
+        <button type="button" data-go="media">Photo library</button>
+        <button type="button" data-go="publishing">History</button>
+        <p class="more-group">Account</p>
+        <button type="button" data-go="settings">Settings</button>
+        <a class="more-link" href="/" target="_blank" rel="noopener">View website</a>
+        <button type="button" id="more-signout">Sign out</button>
+        <button type="button" class="primary" id="more-close">Close</button>
+    </dialog>
+
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="/assets/js/config.js?v=20261030h"></script>
@@ -484,6 +538,8 @@
     <script src="/admin/cart.js"></script>
     <script src="/admin/settings.js"></script>
     <script src="/admin/publishing.js"></script>
+    <script src="/admin/home.js"></script>
+    <script src="/admin/mobile.js"></script>
     <script src="/admin/start.js"></script>
 </body>
 </html>

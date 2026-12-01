@@ -375,3 +375,100 @@ dialog.wide-dialog { max-width: min(900px, 96vw); width: 900px; }
 .ops-bar label.check, .cal-bar label.check, .bev-group label.check, .qd-bev > label.check { display: inline-flex; align-items: center; gap: 6px; flex-direction: row; }
 .ops-bar label.check input, .cal-bar label.check input, .bev-group label.check input, .qd-bev label.check input { width: auto; margin: 0; }
 .bev-group label.check { display: flex; }
+
+/* ===================== Owner App: Home, bottom navigation, phone layout ===================== */
+.install-hint { background: #FBF6EC; border: 1px solid #E6D3AE; border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; font-size: 0.92rem; }
+.install-hint .link { margin-left: 6px; }
+.home-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.home-head .check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--muted); }
+.home-head .check input { width: auto; margin: 0; }
+.home-date { margin: 0; font-family: Georgia, serif; font-size: 1.1rem; }
+.home-quick { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
+.home-quick::-webkit-scrollbar { display: none; }
+.home-quick button { flex: 0 0 auto; border-radius: 999px; padding: 8px 14px; background: var(--paper); }
+.home-quick button:first-child { background: var(--brick); border-color: var(--brick); color: #fff; }
+.home-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: start; }
+.home-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.home-card h2 { font-size: 1.08rem; margin: 0 0 4px; display: flex; align-items: baseline; gap: 6px; }
+.home-card > p.small { margin: 0 0 6px; }
+.home-n { font-family: Georgia, serif; font-size: 1.55rem; color: var(--brick); }
+.home-alert { border-color: #E3B4AA; background: #FFFBFA; }
+.home-alert .home-n { color: #A23B2A; }
+.home-calm .home-n { color: #2F5D3A; }
+.home-sub { font-family: inherit; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 16px 0 2px; }
+.home-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.home-list li { border-top: 1px solid var(--rule); }
+.home-list li.home-empty { padding: 10px 0; }
+.home-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: 11px 2px; min-height: 48px; }
+.home-item:hover { background: #FBF8F3; }
+.home-item-main { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.home-item-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-item-right { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.home-chev { color: var(--muted); font-size: 1.2rem; }
+.home-item.warn strong::before { content: "⚠ "; color: #A23B2A; }
+.home-more { margin-top: 6px; }
+.home-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.home-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: #FBF8F3; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.home-tile.wide { grid-column: 1 / -1; }
+.home-tile.due { background: #FDF6EC; border-color: #E9C89B; }
+.home-tile-v { font-family: Georgia, serif; font-size: 1.45rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.home-tile-l { font-weight: 600; font-size: 0.88rem; }
+.home-tile-s { font-size: 0.78rem; color: var(--muted); }
+
+.bottom-nav, .m-filters { display: none; }
+.more-sheet { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+.more-sheet h2 { margin-bottom: 4px; }
+.more-group { margin: 14px 0 4px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.more-sheet button, .more-sheet .more-link { display: block; width: 100%; text-align: left; margin: 0 0 6px; padding: 12px 14px; font-size: 1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.more-sheet button.primary { text-align: center; background: var(--brick); color: #fff; margin-top: 12px; }
+
+@media (max-width: 900px) {
+    /* the bottom bar replaces the drawer button on phones */
+    .bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+        background: rgba(255,255,255,0.97); border-top: 1px solid var(--rule); padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    #login-view:not([hidden]) ~ .bottom-nav, body:has(#app-view[hidden]) .bottom-nav { display: none; }
+    .bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: 1px; border: 0; background: none; border-radius: 8px; padding: 6px 2px; font-size: 0.72rem; color: var(--muted); min-height: 52px; }
+    .bottom-nav button.is-active { color: var(--brick); font-weight: 600; }
+    .bn-i { font-size: 1.25rem; line-height: 1.2; }
+    body.kb-open .bottom-nav { display: none; }
+    .side-toggle:not([hidden]) { display: none; }
+    .main-col { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .toast { left: 12px; right: 12px; max-width: none; bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .more-sheet { margin: auto 0 0; width: 100%; max-width: none; max-height: 88vh; border-radius: 16px 16px 0 0; }
+    .home-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+    /* iPhone zooms into fields smaller than 16px — keep them at 16px */
+    input, select, textarea { font-size: 16px; }
+    button { min-height: 40px; }
+    .bar { padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left)); }
+    .main-col { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+    /* Leads: filters fold away, a booking opens full-screen */
+    .m-filters:not([hidden]) { display: inline-block; }
+    #tab-bookings .toolbar { margin-top: 12px; }
+    #tab-bookings .toolbar .m-extra { display: none; }
+    #tab-bookings .toolbar.show-extra .m-extra { display: block; }
+    #tab-bookings .toolbar.show-extra .m-extra.check { display: flex; }
+    #tab-bookings .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    #tab-bookings .stat { padding: 10px 12px; }
+    #tab-bookings .stat span { font-size: 1.5rem; }
+    .list th:nth-child(1), .list td:nth-child(1), .list th:nth-child(7), .list td:nth-child(7) { display: none; }
+    .list td { padding: 12px 10px; }
+    body.lead-open #tab-bookings .summary, body.lead-open #tab-bookings .toolbar, body.lead-open #list { display: none; }
+    body.lead-open .detail { border: 0; border-radius: 0; padding: 4px 2px 20px; background: none; }
+    body.lead-open .detail .close { float: none; display: block; margin: 0 0 8px; text-decoration: none; font-weight: 600; color: var(--brick); }
+    body.lead-open .detail .close::before { content: "‹ "; }
+    .detail dl { grid-template-columns: 92px 1fr; }
+    /* dialogs fill the screen on phones */
+    dialog.wide-dialog, .quote-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: 0;
+        padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); }
+    .qd-actions { bottom: calc(-14px - env(safe-area-inset-bottom)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+    /* wide report tables scroll sideways inside their card instead of the page */
+    .reports > div { overflow-x: auto; }
+    .home-head .home-date { flex-basis: 100%; }
+}
+/* the installed app: the brick header sits under the iPhone status bar */
+html.is-app .bar { padding-top: calc(10px + env(safe-area-inset-top)); }
+html.is-app .bar .bar-link { display: none; }
+html.is-app body { overscroll-behavior-y: none; }
